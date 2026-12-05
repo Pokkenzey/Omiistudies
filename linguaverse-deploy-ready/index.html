@@ -9,11 +9,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .fade-in { animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .smooth-card { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; }
+    .smooth-card:hover { transform: translateY(-2px); }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
@@ -22,6 +26,62 @@
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Level Up Celebration Modal -->
+  <div id="levelup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-7 text-center space-y-4 fade-in border border-amber-200">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center mx-auto shadow-lg text-3xl">🏆</div>
+      <div class="text-xs font-bold uppercase tracking-widest text-amber-600">Level Up!</div>
+      <h3 id="levelup-title" class="text-2xl font-extrabold text-slate-900">Level 2 Unlocked!</h3>
+      <p id="levelup-desc" class="text-sm text-slate-600">Great job! Keep answering correctly to reach the next rank.</p>
+      <button id="close-levelup-btn" class="w-full py-2.5 px-5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition">Continue Learning</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp-Style DP Crop & Filter Modal -->
+  <div id="dp-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Edit Profile Photo</h3>
+        <button id="close-dp-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex justify-center bg-slate-900 rounded-2xl p-4">
+        <canvas id="dp-crop-canvas" width="220" height="220" class="rounded-full border-4 border-teal-500 shadow-lg bg-slate-800"></canvas>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1"><span>Zoom</span><span id="dp-zoom-label">1.0x</span></div>
+          <input id="dp-zoom" type="range" min="1" max="2.5" step="0.05" value="1" class="w-full accent-teal-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Move Left / Right</label>
+            <input id="dp-offset-x" type="range" min="-100" max="100" step="2" value="0" class="w-full accent-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Move Up / Down</label>
+            <input id="dp-offset-y" type="range" min="-100" max="100" step="2" value="0" class="w-full accent-teal-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Photo Filter</label>
+          <div class="flex flex-wrap gap-1.5" id="dp-filter-btns">
+            <button type="button" data-filter="none" class="dp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white">Original</button>
+            <button type="button" data-filter="contrast(1.15) saturate(1.35)" class="dp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Vibrant</button>
+            <button type="button" data-filter="sepia(0.35) saturate(1.2)" class="dp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Warm</button>
+            <button type="button" data-filter="grayscale(1) contrast(1.15)" class="dp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">B&amp;W</button>
+            <button type="button" data-filter="hue-rotate(190deg) saturate(1.15)" class="dp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cool</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="cancel-dp-btn" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">Cancel</button>
+        <button id="save-dp-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm">Save Photo</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Auth Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -105,7 +165,8 @@
 
       <!-- User Status & Mobile Menu -->
       <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+          <span id="header-level" class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold">Lv 1</span>
           <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
           <span id="header-xp">0 XP</span>
         </div>
@@ -170,10 +231,15 @@
 
       <!-- Quick Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs font-medium text-slate-500">Your XP</div>
-          <div id="home-stat-xp" class="text-2xl font-extrabold text-teal-600 mt-1">0</div>
-          <div class="text-xs text-emerald-600 mt-1 font-medium">Keep practicing daily!</div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm smooth-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">Level &amp; XP</span>
+            <span id="home-stat-level" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">Level 1</span>
+          </div>
+          <div id="home-stat-xp" class="text-2xl font-extrabold text-teal-600 mt-1">0 XP</div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+            <div id="home-xp-bar" class="h-full bg-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Study Friends</div>
@@ -456,7 +522,7 @@
       <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div class="flex items-center gap-4">
-            <div id="profile-avatar-display" class="w-16 h-16 rounded-2xl bg-teal-100 text-3xl flex items-center justify-center overflow-hidden shrink-0">🎓</div>
+            <div id="profile-avatar-display" class="w-20 h-20 rounded-full bg-teal-100 text-3xl flex items-center justify-center overflow-hidden shrink-0 border-2 border-teal-500 shadow-sm">🎓</div>
             <div>
               <h2 id="profile-name-display" class="text-xl font-extrabold text-slate-900">Guest Learner</h2>
               <p id="profile-email-display" class="text-sm text-slate-500">Not signed in yet</p>
@@ -615,9 +681,40 @@
     });
 
     // ---------- STATS & AUTH UI ----------
+    function getLevelInfo(xp) {
+      const level = Math.floor(xp / 100) + 1;
+      const progress = xp % 100;
+      const ranks = ['Beginner', 'Learner', 'Challenger', 'Scholar', 'Master', 'Legend'];
+      const rank = ranks[Math.min(level - 1, ranks.length - 1)];
+      return { level, progress, rank };
+    }
+
+    function awardXP(points) {
+      const oldLevel = getLevelInfo(state.xp).level;
+      state.xp += points;
+      const newInfo = getLevelInfo(state.xp);
+      updateHeaderAndStats();
+      if (newInfo.level > oldLevel) {
+        document.getElementById('levelup-title').textContent = `Level ${newInfo.level} — ${newInfo.rank}!`;
+        document.getElementById('levelup-desc').textContent = `Awesome! You crossed ${ (newInfo.level - 1) * 100 } XP with your correct answers.`;
+        document.getElementById('levelup-modal').classList.remove('hidden');
+        if (window.confetti) {
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        }
+      }
+    }
+
+    document.getElementById('close-levelup-btn').addEventListener('click', () => {
+      document.getElementById('levelup-modal').classList.add('hidden');
+    });
+
     function updateHeaderAndStats() {
+      const lvl = getLevelInfo(state.xp);
+      document.getElementById('header-level').textContent = `Lv ${lvl.level}`;
       document.getElementById('header-xp').textContent = `${state.xp} XP`;
-      document.getElementById('home-stat-xp').textContent = state.xp;
+      document.getElementById('home-stat-level').textContent = `Lv ${lvl.level} • ${lvl.rank}`;
+      document.getElementById('home-stat-xp').textContent = `${state.xp} XP`;
+      document.getElementById('home-xp-bar').style.width = `${lvl.progress}%`;
       document.getElementById('home-stat-friends').textContent = state.friends.length;
       document.getElementById('home-stat-battles').textContent = state.battlesWon;
       document.getElementById('home-stat-essays').textContent = state.essaysWritten;
@@ -734,6 +831,31 @@
       document.getElementById('profile-bio-input').value = u ? u.bio : '';
     }
 
+    let dpRawImg = null;
+    let dpFilter = 'none';
+
+    function drawDpPreview() {
+      if (!dpRawImg) return;
+      const canvas = document.getElementById('dp-crop-canvas');
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const zoom = parseFloat(document.getElementById('dp-zoom').value);
+      const offX = parseFloat(document.getElementById('dp-offset-x').value);
+      const offY = parseFloat(document.getElementById('dp-offset-y').value);
+      document.getElementById('dp-zoom-label').textContent = zoom.toFixed(1) + 'x';
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.filter = dpFilter;
+      const baseScale = Math.max(size / dpRawImg.width, size / dpRawImg.height) * zoom;
+      const drawW = dpRawImg.width * baseScale;
+      const drawH = dpRawImg.height * baseScale;
+      const dx = (size - drawW) / 2 + offX;
+      const dy = (size - drawH) / 2 + offY;
+      ctx.drawImage(dpRawImg, dx, dy, drawW, drawH);
+      ctx.restore();
+    }
+
     document.getElementById('profile-dp-upload').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -741,28 +863,65 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const size = 180;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const minDim = Math.min(img.width, img.height);
-          const sx = (img.width - minDim) / 2;
-          const sy = (img.height - minDim) / 2;
-          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          if (!state.user) {
-            state.user = { name: 'Student', email: 'student@omiistudies.app', avatar: '🎓', goal: 'Spoken & Written English', bio: '', photoUrl: dataUrl };
-          } else {
-            state.user.photoUrl = dataUrl;
-          }
-          updateHeaderAndStats();
-          renderProfile();
-          showToast('Profile photo updated!', 'success');
+          dpRawImg = img;
+          dpFilter = 'none';
+          document.getElementById('dp-zoom').value = 1;
+          document.getElementById('dp-offset-x').value = 0;
+          document.getElementById('dp-offset-y').value = 0;
+          document.querySelectorAll('.dp-filter-btn').forEach(b => {
+            b.classList.toggle('bg-teal-600', b.dataset.filter === 'none');
+            b.classList.toggle('text-white', b.dataset.filter === 'none');
+            b.classList.toggle('bg-slate-100', b.dataset.filter !== 'none');
+            b.classList.toggle('text-slate-700', b.dataset.filter !== 'none');
+          });
+          drawDpPreview();
+          document.getElementById('dp-editor-modal').classList.remove('hidden');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    ['dp-zoom', 'dp-offset-x', 'dp-offset-y'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawDpPreview);
+    });
+
+    document.querySelectorAll('.dp-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dpFilter = btn.dataset.filter;
+        document.querySelectorAll('.dp-filter-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-teal-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-slate-100', !active);
+          b.classList.toggle('text-slate-700', !active);
+        });
+        drawDpPreview();
+      });
+    });
+
+    function closeDpModal() {
+      document.getElementById('dp-editor-modal').classList.add('hidden');
+    }
+    document.getElementById('close-dp-modal').addEventListener('click', closeDpModal);
+    document.getElementById('cancel-dp-btn').addEventListener('click', closeDpModal);
+
+    document.getElementById('save-dp-btn').addEventListener('click', () => {
+      const canvas = document.getElementById('dp-crop-canvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      if (!state.user) {
+        state.user = { name: 'Student', email: 'student@omiistudies.app', avatar: '🎓', goal: 'Spoken & Written English', bio: '', photoUrl: dataUrl };
+      } else {
+        state.user.photoUrl = dataUrl;
+      }
+      if (sb && state.user && state.user.id) {
+        sb.from('profiles').update({ avatar_url: dataUrl }).eq('id', state.user.id).then(() => {});
+      }
+      closeDpModal();
+      updateHeaderAndStats();
+      renderProfile();
+      showToast('Profile photo saved!', 'success');
     });
 
     document.getElementById('remove-dp-btn').addEventListener('click', () => {
@@ -1098,9 +1257,10 @@
 
       if (idx === item.ans) {
         bScore++;
+        awardXP(25);
         btnEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
         fb.className = 'p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
-        fb.innerHTML = `<strong>Correct!</strong> ${item.exp}`;
+        fb.innerHTML = `<strong>Correct! (+25 XP)</strong> ${item.exp}`;
       } else {
         bMistakes.push({ topic: item.topic, q: item.q, exp: item.exp });
         btnEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
@@ -1119,8 +1279,7 @@
       } else {
         document.getElementById('battle-play-area').classList.add('hidden');
         document.getElementById('battle-result-area').classList.remove('hidden');
-        document.getElementById('battle-final-summary').textContent = `You scored ${bScore} out of ${battleQuestions.length} (+${bScore * 20} XP)!`;
-        state.xp += bScore * 20;
+        document.getElementById('battle-final-summary').textContent = `You scored ${bScore} out of ${battleQuestions.length} (+${bScore * 25} XP earned)!`;
         if (bScore >= 3) state.battlesWon += 1;
         updateHeaderAndStats();
 
@@ -1171,8 +1330,7 @@
       }
       const issues = analyzeGrammar(text);
       state.essaysWritten += 1;
-      state.xp += 25;
-      updateHeaderAndStats();
+      awardXP(25);
 
       box.innerHTML = `
         <div class="p-3 rounded-xl bg-emerald-50 text-emerald-800 font-semibold text-xs">
