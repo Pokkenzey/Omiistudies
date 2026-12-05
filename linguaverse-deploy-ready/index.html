@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinguaVerse — AI Tutor, StudySocial, Grammar Battle & Writing Studio</title>
+  <title>OmiiStudies — AI Tutor, StudySocial, Grammar Battle &amp; Writing Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,32 +34,32 @@
       <form id="auth-form" class="space-y-4">
         <div id="auth-name-wrap">
           <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-          <input id="auth-name" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          <input id="auth-name" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm" />
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
-          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm" />
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          <input id="auth-password" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm" />
         </div>
         <div id="auth-goal-wrap">
           <label class="block text-sm font-medium text-slate-700 mb-1">Learning Goal</label>
-          <select id="auth-goal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm bg-white">
+          <select id="auth-goal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm bg-white">
             <option value="Spoken & Written English">Spoken &amp; Written English</option>
             <option value="UPSC / SSC / Competitive Exams">UPSC / SSC / Competitive Exams</option>
             <option value="Coding & Tech Interviews">Coding &amp; Tech Interviews</option>
             <option value="School / College Studies">School / College Studies</option>
           </select>
         </div>
-        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition text-sm">
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl transition text-sm">
           Create Account
         </button>
       </form>
       <div class="mt-4 text-center text-sm text-slate-600">
         <span id="auth-switch-text">Already have an account?</span>
-        <button id="auth-switch-btn" type="button" class="text-indigo-600 font-semibold hover:underline ml-1">Log in</button>
+        <button id="auth-switch-btn" type="button" class="text-teal-600 font-semibold hover:underline ml-1">Log in</button>
       </div>
     </div>
   </div>
@@ -68,10 +68,15 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button id="brand-home-btn" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">L</div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 flex items-center justify-center text-white shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
         <div>
-          <span class="font-extrabold text-slate-900 text-lg tracking-tight block leading-none">LinguaVerse</span>
-          <span class="text-[11px] font-medium text-slate-500">AI Study &amp; Social Hub</span>
+          <span class="font-extrabold text-slate-900 text-lg tracking-tight block leading-none">OmiiStudies</span>
+          <span class="text-[11px] font-medium text-teal-700">AI Study &amp; Social Hub</span>
         </div>
       </button>
 
@@ -103,7 +108,7 @@
           <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
           <span id="header-xp">120 XP</span>
         </div>
-        <button id="header-auth-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+        <button id="header-auth-btn" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">
           Sign Up / Login
         </button>
         <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
@@ -140,7 +145,7 @@
 
     <!-- PAGE 1: HOME -->
     <section id="page-home" class="page-section space-y-6 fade-in">
-      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+      <div class="bg-gradient-to-r from-teal-700 via-emerald-600 to-cyan-700 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
         <div class="max-w-2xl space-y-4">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 100% Student-Focused Learning Platform
@@ -148,14 +153,14 @@
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             Learn Anything, Chat in English &amp; Master Grammar Together
           </h1>
-          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
-            Ek hi jagah par apna personal AI Tutor, doston ke saath English chat (live grammar correction ke saath), Grammar Battles, aur daily Writing Studio.
+          <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+            Your personal AI Tutor, English chat with friends (featuring live grammar correction), Grammar Battles, and a daily Writing Studio—all in one place.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <button data-go="tutor" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shadow-sm">
+            <button data-go="tutor" class="px-5 py-2.5 rounded-xl bg-white text-teal-700 font-bold text-sm hover:bg-teal-50 transition shadow-sm">
               Ask AI Tutor
             </button>
-            <button data-go="social" class="px-5 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white font-semibold text-sm transition">
+            <button data-go="social" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition">
               Open StudySocial
             </button>
           </div>
@@ -166,7 +171,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Your XP</div>
-          <div id="home-stat-xp" class="text-2xl font-extrabold text-indigo-600 mt-1">120</div>
+          <div id="home-stat-xp" class="text-2xl font-extrabold text-teal-600 mt-1">120</div>
           <div class="text-xs text-emerald-600 mt-1 font-medium">Keep practicing daily!</div>
         </div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -190,13 +195,13 @@
       <div class="grid md:grid-cols-2 gap-5">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
               <i data-lucide="bot" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-bold text-slate-900">1. Multi-Field AI Tutor</h2>
-            <p class="text-sm text-slate-600 mt-1.5">English, History, Science, Maths, Coding ya UPSC/SSC — kisi bhi field ka doubt poochein aur step-by-step samjhein.</p>
+            <p class="text-sm text-slate-600 mt-1.5">English, History, Science, Maths, Coding, or competitive exams—ask doubts in any field and get clear step-by-step explanations.</p>
           </div>
-          <button data-go="tutor" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+          <button data-go="tutor" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700">
             Start Learning <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -207,7 +212,7 @@
               <i data-lucide="messages-square" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-bold text-slate-900">2. StudySocial &amp; Live Grammar Fix</h2>
-            <p class="text-sm text-slate-600 mt-1.5">Doston se English me chat karein. Agar message me koi grammar mistake hui, toh AI turant mistake aur uska reason batayega.</p>
+            <p class="text-sm text-slate-600 mt-1.5">Chat with friends in English. Whenever a message has a grammar mistake, AI instantly highlights it and explains why.</p>
           </div>
           <button data-go="social" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700">
             Chat with Friends <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -220,7 +225,7 @@
               <i data-lucide="swords" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-bold text-slate-900">3. Grammar Battle Arena</h2>
-            <p class="text-sm text-slate-600 mt-1.5">Timed grammar challenges khelein, XP jeetein aur end me dekhein ki aapne kis rule me galti ki.</p>
+            <p class="text-sm text-slate-600 mt-1.5">Play interactive grammar challenges, earn XP, and review a clear breakdown of the grammar rules you missed.</p>
           </div>
           <button data-go="battle" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:text-amber-700">
             Enter Battle <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -233,11 +238,27 @@
               <i data-lucide="pen-tool" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-bold text-slate-900">4. Writing Studio</h2>
-            <p class="text-sm text-slate-600 mt-1.5">Roz ek random topic paayein, English me likhein aur instant grammar + clarity feedback haasil karein.</p>
+            <p class="text-sm text-slate-600 mt-1.5">Get a fresh random topic every day, write in English, and receive instant grammar and clarity feedback.</p>
           </div>
           <button data-go="writing" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 hover:text-violet-700">
             Start Writing <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
+        </div>
+      </div>
+
+      <!-- Contact Us Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Contact OmiiStudies</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Have questions, feedback, or study suggestions? Reach out anytime.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:omiistudies3@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-50 text-teal-700 hover:bg-teal-100 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="mail" class="w-4 h-4"></i> omiistudies3@gmail.com
+          </a>
+          <a href="https://instagram.com/omiistudies" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i> Instagram: @omiistudies
+          </a>
         </div>
       </div>
     </section>
@@ -250,7 +271,7 @@
           <div>
             <h2 class="font-bold text-slate-900 text-sm mb-2">Choose Subject Field</h2>
             <div id="tutor-subjects" class="flex flex-wrap lg:flex-col gap-1.5">
-              <button data-subject="English Grammar" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left bg-indigo-50 text-indigo-700">English Grammar</button>
+              <button data-subject="English Grammar" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left bg-teal-50 text-teal-700">English Grammar</button>
               <button data-subject="UPSC & History" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-600 hover:bg-slate-100">UPSC &amp; History</button>
               <button data-subject="Science & Tech" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-600 hover:bg-slate-100">Science &amp; Tech</button>
               <button data-subject="Maths & Logic" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-600 hover:bg-slate-100">Maths &amp; Logic</button>
@@ -259,8 +280,8 @@
           </div>
           <div class="pt-3 border-t border-slate-100">
             <label class="block text-xs font-semibold text-slate-700 mb-1">Optional: Live Gemini API Key</label>
-            <input id="gemini-key-input" type="password" placeholder="Paste AIza... for live AI" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Bina key ke built-in smart tutor chalega; live deploy me Vercel `/api/chat` use karega.</p>
+            <input id="gemini-key-input" type="password" placeholder="Paste AIza... for live AI" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <p class="text-[11px] text-slate-500 mt-1">Works with the built-in tutor without a key, or uses your live AI backend when deployed.</p>
           </div>
         </div>
 
@@ -268,11 +289,11 @@
         <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 flex flex-col h-[560px]">
           <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+              <div class="w-9 h-9 rounded-full bg-teal-600 text-white flex items-center justify-center">
                 <i data-lucide="bot" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">LinguaAI Tutor</h3>
+                <h3 class="font-bold text-slate-900 text-sm">OmiiStudies AI Tutor</h3>
                 <p id="tutor-active-subject" class="text-xs text-emerald-600 font-medium">Mode: English Grammar</p>
               </div>
             </div>
@@ -281,16 +302,16 @@
 
           <div id="tutor-messages" class="flex-1 overflow-y-auto p-5 space-y-4">
             <div class="flex gap-3">
-              <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+              <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
               <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-800 max-w-xl">
-                Namaste! Main aapka <strong>LinguaAI Tutor</strong> hoon. Aap mujhse English grammar, UPSC/History, Science, Maths ya Coding—kisi bhi field ka sawaal pooch sakte hain. Try asking: <em>"Explain Present Perfect tense with examples"</em> ya <em>"Difference between Since and For"</em>.
+                Hello! I am your <strong>OmiiStudies AI Tutor</strong>. You can ask me anything about English grammar, History, Science, Maths, or Coding. Try asking: <em>"Explain Present Perfect tense with examples"</em> or <em>"Difference between Since and For"</em>.
               </div>
             </div>
           </div>
 
           <form id="tutor-form" class="p-4 border-t border-slate-100 flex gap-2">
-            <input id="tutor-input" type="text" placeholder="Ask any doubt in English or Hinglish..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+            <input id="tutor-input" type="text" placeholder="Ask any doubt in English or Hinglish..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
               <span>Send</span>
               <i data-lucide="send" class="w-4 h-4"></i>
             </button>
@@ -326,7 +347,7 @@
               <h3 id="active-friend-name" class="font-bold text-slate-900 text-sm">Chat with Priya Verma</h3>
               <p class="text-xs text-slate-500">AI Grammar Coach automatically checks your English messages!</p>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold">Live Grammar Check ON</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 font-semibold">Live Grammar Check ON</span>
           </div>
 
           <div id="social-messages" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
@@ -362,12 +383,12 @@
         </div>
 
         <div id="battle-play-area" class="py-6 space-y-5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600" id="battle-topic-tag">Topic: Subject-Verb Agreement</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-600" id="battle-topic-tag">Topic: Subject-Verb Agreement</div>
           <h3 id="battle-question" class="text-lg sm:text-xl font-bold text-slate-900">Loading question...</h3>
           <div id="battle-options" class="grid gap-3"></div>
           <div id="battle-feedback" class="hidden p-4 rounded-2xl text-sm"></div>
           <div class="flex justify-end">
-            <button id="battle-next-btn" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">
+            <button id="battle-next-btn" class="hidden px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm">
               Next Question
             </button>
           </div>
@@ -383,7 +404,7 @@
           </div>
           <div id="battle-mistakes-list" class="space-y-3"></div>
           <div class="text-center pt-2">
-            <button id="battle-restart-btn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">
+            <button id="battle-restart-btn" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm">
               Play Another Battle
             </button>
           </div>
@@ -422,7 +443,7 @@
             <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i> Writing Feedback
           </h3>
           <div id="writing-feedback-box" class="text-sm text-slate-600 space-y-3">
-            <p>Apna paragraph likh kar <strong>Check Grammar &amp; Submit</strong> par click karein. AI aapko mistakes, vocabulary score aur improvement tips dega.</p>
+            <p>Write your paragraph and click <strong>Check Grammar &amp; Submit</strong>. AI will check your grammar and give you helpful writing tips.</p>
           </div>
         </div>
       </div>
@@ -433,11 +454,11 @@
       <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div class="flex items-center gap-4">
-            <div id="profile-avatar-display" class="w-16 h-16 rounded-2xl bg-indigo-100 text-3xl flex items-center justify-center">🎓</div>
+            <div id="profile-avatar-display" class="w-16 h-16 rounded-2xl bg-teal-100 text-3xl flex items-center justify-center">🎓</div>
             <div>
               <h2 id="profile-name-display" class="text-xl font-extrabold text-slate-900">Guest Learner</h2>
               <p id="profile-email-display" class="text-sm text-slate-500">Not signed in yet</p>
-              <span id="profile-goal-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">Spoken &amp; Written English</span>
+              <span id="profile-goal-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold">Spoken &amp; Written English</span>
             </div>
           </div>
           <button id="logout-btn" class="hidden px-4 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">
@@ -450,11 +471,11 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
-              <input id="profile-name-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="profile-name-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Avatar Emoji</label>
-              <select id="profile-avatar-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <select id="profile-avatar-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
                 <option value="🎓">🎓 Scholar</option>
                 <option value="🚀">🚀 Achiever</option>
                 <option value="🦉">🦉 Night Owl</option>
@@ -465,7 +486,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Learning Goal</label>
-            <select id="profile-goal-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <select id="profile-goal-input" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="Spoken & Written English">Spoken &amp; Written English</option>
               <option value="UPSC / SSC / Competitive Exams">UPSC / SSC / Competitive Exams</option>
               <option value="Coding & Tech Interviews">Coding &amp; Tech Interviews</option>
@@ -474,9 +495,9 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Bio (visible to StudySocial friends)</label>
-            <textarea id="profile-bio-input" rows="3" placeholder="Tell other students what you are preparing for..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="profile-bio-input" rows="3" placeholder="Tell other students what you are preparing for..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
           </div>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition">
             Save Profile Changes
           </button>
         </form>
@@ -485,8 +506,13 @@
 
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-    LinguaVerse Starter Edition • Ready for GitHub, Supabase, Gemini API &amp; Vercel Free Hosting
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 space-y-1.5">
+    <div class="font-semibold text-slate-700">OmiiStudies — AI Tutor, StudySocial, Grammar Battle &amp; Writing Studio</div>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="mailto:omiistudies3@gmail.com" class="text-teal-700 hover:underline">omiistudies3@gmail.com</a>
+      <span>•</span>
+      <a href="https://instagram.com/omiistudies" target="_blank" rel="noopener noreferrer" class="text-rose-600 hover:underline">Instagram: @omiistudies</a>
+    </div>
   </footer>
 
   <script>
@@ -546,10 +572,10 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.page === pageId) {
-          btn.classList.add('bg-indigo-50', 'text-indigo-700');
+          btn.classList.add('bg-teal-50', 'text-teal-700');
           btn.classList.remove('text-slate-600');
         } else {
-          btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+          btn.classList.remove('bg-teal-50', 'text-teal-700');
           btn.classList.add('text-slate-600');
         }
       });
@@ -593,7 +619,7 @@
       document.getElementById('auth-name-wrap').classList.toggle('hidden', !isSignup);
       document.getElementById('auth-goal-wrap').classList.toggle('hidden', !isSignup);
       document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Log In';
-      document.getElementById('auth-switch-text').textContent = isSignup ? 'Already have an account?' : 'New to LinguaVerse?';
+      document.getElementById('auth-switch-text').textContent = isSignup ? 'Already have an account?' : 'New to OmiiStudies?';
       document.getElementById('auth-switch-btn').textContent = isSignup ? 'Log in' : 'Sign up';
       document.getElementById('auth-modal').classList.remove('hidden');
     }
@@ -619,7 +645,7 @@
         email,
         goal,
         avatar: '🎓',
-        bio: 'Preparing with LinguaVerse!'
+        bio: 'Preparing with OmiiStudies!'
       };
       document.getElementById('auth-modal').classList.add('hidden');
       updateHeaderAndStats();
@@ -651,7 +677,7 @@
       }
       state.user = {
         name,
-        email: state.user ? state.user.email : 'student@linguaverse.app',
+        email: state.user ? state.user.email : 'student@omiistudies.app',
         avatar: document.getElementById('profile-avatar-input').value,
         goal: document.getElementById('profile-goal-input').value,
         bio: document.getElementById('profile-bio-input').value.trim()
@@ -674,10 +700,10 @@
         state.activeSubject = btn.dataset.subject;
         document.getElementById('tutor-active-subject').textContent = 'Mode: ' + state.activeSubject;
         document.querySelectorAll('.subject-btn').forEach(b => {
-          b.classList.remove('bg-indigo-50', 'text-indigo-700');
+          b.classList.remove('bg-teal-50', 'text-teal-700');
           b.classList.add('text-slate-600');
         });
-        btn.classList.add('bg-indigo-50', 'text-indigo-700');
+        btn.classList.add('bg-teal-50', 'text-teal-700');
         btn.classList.remove('text-slate-600');
       });
     });
@@ -687,9 +713,9 @@
       const wrap = document.createElement('div');
       wrap.className = role === 'user' ? 'flex justify-end' : 'flex gap-3';
       if (role === 'user') {
-        wrap.innerHTML = `<div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-xl">${html}</div>`;
+        wrap.innerHTML = `<div class="bg-teal-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-xl">${html}</div>`;
       } else {
-        wrap.innerHTML = `<div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+        wrap.innerHTML = `<div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
           <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-800 max-w-xl space-y-1">${html}</div>`;
       }
       box.appendChild(wrap);
@@ -705,9 +731,9 @@
         return `<strong>Present Perfect Tense:</strong> Formula: <code>Subject + has/have + V3</code>.<br>Example: <em>"I have finished my homework."</em> Use it when an action happened in the past but connects to right now.`;
       }
       if (low.includes('upsc') || low.includes('history')) {
-        return `<strong>${subject} Tip:</strong> Har topic ko 3 parts me padhein—<strong>Cause (Karan)</strong>, <strong>Event (Ghatna)</strong>, aur <strong>Impact (Prabhav)</strong>. Aap kis specific topic par notes chahte hain?`;
+        return `<strong>${subject} Tip:</strong> Break every topic into 3 parts—<strong>Cause</strong>, <strong>Key Events</strong>, and <strong>Impact</strong>. Which specific topic would you like notes on?`;
       }
-      return `<strong>${subject} Tutor:</strong> Bahut accha sawaal hai! <em>"${q}"</em> ko samajhne ke liye pehle iske core concept par focus karein. *(Live deploy par jab aap apni free Gemini API key jodenge, toh ye har sawaal ka poora detailed answer dega).*`;
+      return `<strong>${subject} Tutor:</strong> Great question! To understand <em>"${q}"</em>, start by focusing on its core principle and a real-world example. *(Connect your Gemini API key on Vercel to unlock full live AI answers).*`;
     }
 
     document.getElementById('tutor-form').addEventListener('submit', async (e) => {
@@ -725,7 +751,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `You are LinguaAI, a friendly multi-subject tutor for Indian students. Current subject: ${state.activeSubject}. Answer clearly in simple English/Hinglish: ${text}` }] }]
+              contents: [{ parts: [{ text: `You are OmiiStudies AI, a friendly multi-subject tutor for Indian students. Current subject: ${state.activeSubject}. Answer clearly in simple, friendly English: ${text}` }] }]
             })
           });
           const data = await res.json();
@@ -740,6 +766,23 @@
           showToast('Live API error, using built-in tutor', 'error');
         }
       }
+
+      try {
+        const apiRes = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: text, subject: state.activeSubject })
+        });
+        if (apiRes.ok) {
+          const apiData = await apiRes.json();
+          if (apiData && apiData.reply) {
+            appendTutorMsg('ai', apiData.reply.replace(/\n/g, '<br>'));
+            state.xp += 10;
+            updateHeaderAndStats();
+            return;
+          }
+        }
+      } catch (e) {}
 
       setTimeout(() => {
         appendTutorMsg('ai', smartLocalTutorReply(text, state.activeSubject));
@@ -756,12 +799,12 @@
     // ---------- GRAMMAR CHECKER ENGINE ----------
     function analyzeGrammar(text) {
       const rules = [
-        { regex: /\b(he|she|it)\s+don't\b/gi, fix: 'doesn\'t', msg: 'Singular subject (he/she/it) ke saath <strong>doesn\'t</strong> aata hai, <em>don\'t</em> nahi.' },
-        { regex: /\bdidn't\s+went\b/gi, fix: 'didn\'t go', msg: '<strong>did / didn\'t</strong> ke baad hamesha verb ki 1st form (<strong>go</strong>) aati hai, <em>went</em> nahi.' },
-        { regex: /\b(am|is|are)\s+\w+ing\b.*\bsince\b/gi, fix: 'have/has been ...ing since', msg: '<strong>Since/For</strong> ke saath continuous action dikhane ke liye <em>am/is/are</em> ki jagah <strong>have been / has been</strong> lagayein.' },
-        { regex: /\bi\s+is\b/gi, fix: 'I am', msg: '<strong>I</strong> ke saath hamesha <strong>am</strong> use hota hai, <em>is</em> nahi.' },
-        { regex: /\bmore\s+better\b/gi, fix: 'better', msg: '<strong>Better</strong> khud ek comparative degree hai, iske aage <em>more</em> nahi lagate.' },
-        { regex: /\bpeoples\b/gi, fix: 'people', msg: '<strong>People</strong> pehle se plural hai, isme <em>s</em> nahi lagta.' }
+        { regex: /\b(he|she|it)\s+don't\b/gi, fix: 'doesn\'t', msg: 'Use <strong>doesn\'t</strong> with singular subjects (he/she/it), not <em>don\'t</em>.' },
+        { regex: /\bdidn't\s+went\b/gi, fix: 'didn\'t go', msg: 'Always use the base verb (<strong>go</strong>) after <strong>did / didn\'t</strong>, never <em>went</em>.' },
+        { regex: /\b(am|is|are)\s+\w+ing\b.*\bsince\b/gi, fix: 'have/has been ...ing since', msg: 'With <strong>since/for</strong> for ongoing actions, use <strong>have been / has been</strong> instead of <em>am/is/are</em>.' },
+        { regex: /\bi\s+is\b/gi, fix: 'I am', msg: 'Always use <strong>am</strong> with <strong>I</strong>, never <em>is</em>.' },
+        { regex: /\bmore\s+better\b/gi, fix: 'better', msg: '<strong>Better</strong> is already comparative—do not add <em>more</em> before it.' },
+        { regex: /\bpeoples\b/gi, fix: 'people', msg: '<strong>People</strong> is already plural, so do not add an <em>s</em>.' }
       ];
       const issues = [];
       rules.forEach(r => {
@@ -873,11 +916,11 @@
 
     // ---------- GRAMMAR BATTLE ----------
     const battleQuestions = [
-      { topic: 'Subject-Verb Agreement', q: 'Neither Rahul nor his friends ___ coming today.', options: ['is', 'are', 'was', 'has'], ans: 1, exp: '"Neither...nor" me verb hamesha paas wale subject ("friends" - plural) ke hisaab se lagti hai, isliye "are" sahi hai.' },
-      { topic: 'Prepositions', q: 'She has been waiting here ___ two hours.', options: ['since', 'from', 'for', 'by'], ans: 2, exp: 'Total duration (two hours) ke liye hamesha "for" lagta hai, "since" nahi.' },
-      { topic: 'Past Tense', q: 'Did you ___ the email yesterday?', options: ['sent', 'send', 'sending', 'sends'], ans: 1, exp: '"Did" ke saath hamesha verb ki 1st form ("send") aati hai.' },
-      { topic: 'Articles', q: 'He wants to become ___ honest officer.', options: ['a', 'an', 'the', 'no article'], ans: 1, exp: '"Honest" ki shuruat vowel sound ("o") se hoti hai, isliye "an" sahi hai.' },
-      { topic: 'Comparatives', q: 'This book is ___ than the previous one.', options: ['more better', 'best', 'better', 'gooder'], ans: 2, exp: '"Better" khud comparative hai; "more better" galat hota hai.' }
+      { topic: 'Subject-Verb Agreement', q: 'Neither Rahul nor his friends ___ coming today.', options: ['is', 'are', 'was', 'has'], ans: 1, exp: 'With "Neither...nor", the verb agrees with the closer subject ("friends" — plural), so "are" is correct.' },
+      { topic: 'Prepositions', q: 'She has been waiting here ___ two hours.', options: ['since', 'from', 'for', 'by'], ans: 2, exp: 'Use "for" for a duration of time (two hours), and "since" for a specific starting point.' },
+      { topic: 'Past Tense', q: 'Did you ___ the email yesterday?', options: ['sent', 'send', 'sending', 'sends'], ans: 1, exp: 'Always use the base form of the verb ("send") after "Did".' },
+      { topic: 'Articles', q: 'He wants to become ___ honest officer.', options: ['a', 'an', 'the', 'no article'], ans: 1, exp: '"Honest" begins with a vowel sound ("o"), so "an" is correct.' },
+      { topic: 'Comparatives', q: 'This book is ___ than the previous one.', options: ['more better', 'best', 'better', 'gooder'], ans: 2, exp: '"Better" is already comparative; "more better" is a double comparative.' }
     ];
 
     let bIdx = 0, bScore = 0, bMistakes = [], bAnswered = false;
@@ -896,7 +939,7 @@
       optsWrap.innerHTML = '';
       item.options.forEach((opt, i) => {
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-medium text-sm transition';
+        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 font-medium text-sm transition';
         btn.textContent = opt;
         btn.addEventListener('click', () => selectBattleOption(i, btn));
         optsWrap.appendChild(btn);
@@ -914,12 +957,12 @@
         bScore++;
         btnEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
         fb.className = 'p-4 rounded-2xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
-        fb.innerHTML = `<strong>Sahi Jawab!</strong> ${item.exp}`;
+        fb.innerHTML = `<strong>Correct!</strong> ${item.exp}`;
       } else {
         bMistakes.push({ topic: item.topic, q: item.q, exp: item.exp });
         btnEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
         fb.className = 'p-4 rounded-2xl text-sm bg-rose-50 border border-rose-200 text-rose-900';
-        fb.innerHTML = `<strong>Galat!</strong> Sahi option: <strong>${item.options[item.ans]}</strong>. ${item.exp}`;
+        fb.innerHTML = `<strong>Incorrect!</strong> Correct answer: <strong>${item.options[item.ans]}</strong>. ${item.exp}`;
       }
       document.getElementById('battle-score-badge').textContent = `Score: ${bScore}`;
       document.getElementById('battle-next-btn').classList.remove('hidden');
@@ -933,14 +976,14 @@
       } else {
         document.getElementById('battle-play-area').classList.add('hidden');
         document.getElementById('battle-result-area').classList.remove('hidden');
-        document.getElementById('battle-final-summary').textContent = `Aapne ${battleQuestions.length} me se ${bScore} sahi kiye (+${bScore * 20} XP)!`;
+        document.getElementById('battle-final-summary').textContent = `You scored ${bScore} out of ${battleQuestions.length} (+${bScore * 20} XP)!`;
         state.xp += bScore * 20;
         if (bScore >= 3) state.battlesWon += 1;
         updateHeaderAndStats();
 
         const mList = document.getElementById('battle-mistakes-list');
         if (bMistakes.length === 0) {
-          mList.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 text-emerald-800 text-sm font-medium text-center">Perfect! Is battle me aapne ek bhi galti nahi ki.</div>`;
+          mList.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 text-emerald-800 text-sm font-medium text-center">Perfect! You made zero mistakes in this battle.</div>`;
         } else {
           mList.innerHTML = `<div class="text-xs font-bold uppercase text-slate-500">Mistakes to Review:</div>` +
             bMistakes.map(m => `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>${m.topic}:</strong> ${m.exp}</div>`).join('');
