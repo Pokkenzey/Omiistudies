@@ -404,10 +404,7 @@
                 <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
                 <span>Call Omi</span>
               </button>
-              <button id="omi-voice-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1.5 transition">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-600"></i>
-                <span id="omi-voice-label">Voice: ON</span>
-              </button>
+
               <button id="clear-tutor-btn" type="button" class="text-xs text-slate-500 hover:text-slate-700 px-2.5 py-1.5 rounded-lg hover:bg-white/70">Clear</button>
             </div>
           </div>
@@ -1037,10 +1034,10 @@
       'Coding & Career': { btnBg: 'bg-rose-50', btnText: 'text-rose-700', border: 'border-rose-200', headerBg: 'bg-rose-50/60', headerBorder: 'border-rose-100', badge: 'bg-rose-600', send: 'bg-rose-600 hover:bg-rose-700', subText: 'text-rose-700', bubble: 'bg-rose-600' }
     };
 
-    let omiVoiceEnabled = true;
     let inCallMode = false;
     let omiVoiceMode = 'english';
     const callHistory = [];
+    let currentAudio = null;
 
     document.getElementById('omi-lang-select').addEventListener('change', (e) => {
       omiVoiceMode = e.target.value;
@@ -1049,12 +1046,14 @@
     });
 
     async function speakAsOmi(htmlText) {
-      if (!omiVoiceEnabled && !inCallMode) return;
+      if (!inCallMode) return;
       const plain = htmlText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (inCallMode) {
-        document.getElementById('call-transcript-box').textContent = plain.slice(0, 220) + (plain.length > 220 ? '...' : '');
-        document.getElementById('call-status-text').textContent = 'Omi is speaking...';
-      }
+      document.getElementById('call-transcript-box').textContent = plain.slice(0, 220) + (plain.length > 220 ? '...' : '');
+      document.getElementById('call-status-text').textContent = 'Omi is speaking...';
+
+      if (currentAudio) { try { currentAudio.pause(); } catch(e) {} currentAudio = null; }
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e) {} }
+
       // Try custom ElevenLabs cloned voice (/api/tts) with 2 voice modes (english / hinglish)
       try {
         const ttsRes = await fetch('/api/tts', {
@@ -1064,19 +1063,18 @@
         });
         if (ttsRes.ok) {
           const blob = await ttsRes.blob();
-          const audio = new Audio(URL.createObjectURL(blob));
-          audio.onended = () => {
+          currentAudio = new Audio(URL.createObjectURL(blob));
+          currentAudio.onended = () => {
             if (inCallMode) document.getElementById('call-status-text').textContent = 'Your turn — tap Speak Now';
           };
-          audio.play();
+          await currentAudio.play();
           return;
         }
       } catch (e) {}
 
-      // Natural browser speech fallback
+      // Fallback browser speech only if ElevenLabs is unavailable
       if (!('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plain);
         utter.lang = omiVoiceMode === 'hinglish' ? 'hi-IN' : 'en-IN';
         utter.rate = 0.98;
@@ -1093,40 +1091,45 @@
       } catch (e) {}
     }
 
-    document.getElementById('omi-voice-toggle').addEventListener('click', () => {
-      omiVoiceEnabled = !omiVoiceEnabled;
-      document.getElementById('omi-voice-label').textContent = omiVoiceEnabled ? 'Voice: ON' : 'Voice: OFF';
-      if (!omiVoiceEnabled && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      showToast(omiVoiceEnabled ? 'Omi voice enabled' : 'Omi voice muted');
-    });
-
-    // Voice-to-Text (Mic): In chat, puts spoken words into input box (does NOT auto-send).
-    // In Call Omi mode, auto-sends for a natural phone call flow.
+    // Voice-to-Text (Mic): Fixed duplicate-word bug (fires once per tap).
     const micBtn = document.getElementById('tutor-mic-btn');
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
+    let isListening = false;
     function startListening() {
       if (!SpeechRec) {
         showToast('Voice-to-text requires Chrome or Edge on your live site.', 'error');
         return;
       }
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+        return;
+      }
       try {
-        if (recognition) { try { recognition.abort(); } catch(e) {} }
         recognition = new SpeechRec();
         recognition.lang = omiVoiceMode === 'hinglish' ? 'hi-IN' : 'en-IN';
+        recognition.continuous = false;
         recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        let handled = false;
+
         recognition.onstart = () => {
+          isListening = true;
           micBtn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
           if (inCallMode) document.getElementById('call-status-text').textContent = 'Listening to you...';
-          else showToast('Listening... speak now, text will appear in the box');
+          else showToast('Listening... speak once');
         };
         recognition.onend = () => {
+          isListening = false;
           micBtn.classList.remove('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
         };
         recognition.onresult = (ev) => {
-          const transcript = ev.results[0][0].transcript;
+          if (handled) return;
+          handled = true;
+          try { recognition.stop(); } catch (e) {}
+          const last = ev.results[ev.results.length - 1];
+          const transcript = (last && last[0] && last[0].transcript ? last[0].transcript : '').trim();
+          if (!transcript) return;
           const inp = document.getElementById('tutor-input');
           if (inCallMode) {
             inp.value = transcript;
@@ -1135,21 +1138,23 @@
           } else {
             inp.value = (inp.value ? inp.value.trim() + ' ' : '') + transcript;
             inp.focus();
-            showToast('Text added! Review and press Send.', 'success');
           }
         };
         recognition.onerror = (ev) => {
+          isListening = false;
+          micBtn.classList.remove('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
             showToast('Mic permission blocked here. Works on your live https://omiistudies.vercel.app site.', 'error');
             if (inCallMode) document.getElementById('call-status-text').textContent = 'Mic blocked in preview — works on live site!';
           } else if (ev.error === 'no-speech') {
             showToast('No speech detected. Try speaking closer to the mic.', 'error');
-          } else {
-            showToast('Voice error: ' + ev.error + '. Try on Chrome/live site.', 'error');
+          } else if (ev.error !== 'aborted') {
+            showToast('Voice error: ' + ev.error, 'error');
           }
         };
         recognition.start();
       } catch (e) {
+        isListening = false;
         showToast('Could not start microphone. Please try on your live site.', 'error');
       }
     }
@@ -1167,6 +1172,7 @@
     document.getElementById('call-speak-btn').addEventListener('click', startListening);
     document.getElementById('end-call-btn').addEventListener('click', () => {
       inCallMode = false;
+      if (currentAudio) { try { currentAudio.pause(); } catch(e) {} currentAudio = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (recognition) { try { recognition.abort(); } catch(e) {} }
       document.getElementById('call-omi-modal').classList.add('hidden');
