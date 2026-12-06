@@ -17,12 +17,17 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `You are LinguaAI, an expert multi-field tutor for students. Subject: ${subject || 'General'}. Answer clearly: ${prompt}` }] }]
+          tools: [{ google_search: {} }],
+          contents: [{
+            parts: [{
+              text: `You are Omi, a warm, intelligent AI Tutor for students on OmiiStudies. Current subject: ${subject || 'General'}. Use Google Search when needed for accurate, up-to-date facts. Give clear, detailed, encouraging explanations in natural English: ${prompt}`
+            }]
+          }]
         })
       }
     );
     const data = await response.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, could not generate a response.';
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response.';
     return res.status(200).json({ reply });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to reach Gemini API' });

@@ -27,6 +27,33 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
+  
+  <!-- Call Omi Live Voice Modal -->
+  <div id="call-omi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center text-white space-y-6 fade-in">
+      <div class="space-y-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Voice Call</span>
+        <h3 class="text-2xl font-extrabold">Omi AI Tutor</h3>
+        <p id="call-status-text" class="text-xs text-slate-400">Tap the mic below and speak naturally</p>
+      </div>
+      <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
+        <div id="call-pulse-ring" class="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping"></div>
+        <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-4xl shadow-xl">🎙️</div>
+      </div>
+      <div id="call-transcript-box" class="bg-slate-800/70 rounded-2xl p-3.5 text-xs text-slate-200 min-h-[56px] flex items-center justify-center">
+        "Hi! Ask me anything in English or ask me to practice conversation."
+      </div>
+      <div class="flex items-center justify-center gap-4 pt-2">
+        <button id="call-speak-btn" type="button" class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm flex items-center gap-2 transition">
+          <i data-lucide="mic" class="w-4 h-4"></i> Speak Now
+        </button>
+        <button id="end-call-btn" type="button" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm flex items-center gap-2 transition">
+          <i data-lucide="phone-off" class="w-4 h-4"></i> End
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Level Up Celebration Modal -->
   <div id="levelup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-7 text-center space-y-4 fade-in border border-amber-200">
@@ -345,40 +372,54 @@
               <button data-subject="Coding & Career" class="subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-600 hover:bg-slate-100">Coding &amp; Career</button>
             </div>
           </div>
-          <div class="pt-3 border-t border-slate-100">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Optional: Live Gemini API Key</label>
-            <input id="gemini-key-input" type="password" placeholder="Paste AIza... for live AI" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Works with the built-in tutor without a key, or uses your live AI backend when deployed.</p>
+          <div class="pt-3 border-t border-slate-100 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-teal-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Omi AI Online
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Ask any doubt in English, History, Science, Maths, or Coding—or tap <strong>Call Omi</strong> for a live voice session.</p>
           </div>
         </div>
 
         <!-- Chat Area -->
-        <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 flex flex-col h-[560px]">
-          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <div id="tutor-chat-card" class="lg:col-span-3 bg-white rounded-2xl border-2 border-teal-200 flex flex-col h-[560px] transition-colors duration-300">
+          <div id="tutor-chat-header" class="px-5 py-3.5 border-b border-teal-100 bg-teal-50/50 rounded-t-2xl flex flex-wrap items-center justify-between gap-2 transition-colors duration-300">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-full bg-teal-600 text-white flex items-center justify-center">
+              <div id="omi-avatar-badge" class="w-9 h-9 rounded-full bg-teal-600 text-white flex items-center justify-center transition-colors duration-300">
                 <i data-lucide="bot" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">OmiiStudies AI Tutor</h3>
-                <p id="tutor-active-subject" class="text-xs text-emerald-600 font-medium">Mode: English Grammar</p>
+                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">Omi <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/80 text-slate-700 font-semibold border border-slate-200">AI Tutor</span></h3>
+                <p id="tutor-active-subject" class="text-xs text-teal-700 font-semibold">Mode: English Grammar</p>
               </div>
             </div>
-            <button id="clear-tutor-btn" class="text-xs text-slate-500 hover:text-slate-700 px-2.5 py-1 rounded-lg hover:bg-slate-100">Clear Chat</button>
+            <div class="flex items-center gap-2">
+              <button id="call-omi-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                <span>Call Omi</span>
+              </button>
+              <button id="omi-voice-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-600"></i>
+                <span id="omi-voice-label">Voice: ON</span>
+              </button>
+              <button id="clear-tutor-btn" type="button" class="text-xs text-slate-500 hover:text-slate-700 px-2.5 py-1.5 rounded-lg hover:bg-white/70">Clear</button>
+            </div>
           </div>
 
           <div id="tutor-messages" class="flex-1 overflow-y-auto p-5 space-y-4">
             <div class="flex gap-3">
-              <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+              <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">Omi</div>
               <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-800 max-w-xl">
-                Hello! I am your <strong>OmiiStudies AI Tutor</strong>. You can ask me anything about English grammar, History, Science, Maths, or Coding. Try asking: <em>"Explain Present Perfect tense with examples"</em> or <em>"Difference between Since and For"</em>.
+                Hello! I am <strong>Omi</strong>, your personal AI Tutor. You can type or use the <strong>Mic</strong> to talk to me about English grammar, History, Science, Maths, or Coding!
               </div>
             </div>
           </div>
 
-          <form id="tutor-form" class="p-4 border-t border-slate-100 flex gap-2">
-            <input id="tutor-input" type="text" placeholder="Ask any doubt in English or Hinglish..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+          <form id="tutor-form" class="p-4 border-t border-slate-100 flex items-center gap-2">
+            <button id="tutor-mic-btn" type="button" title="Speak to type or talk to Omi" class="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 transition flex items-center justify-center shrink-0" aria-label="Voice input">
+              <i data-lucide="mic" class="w-5 h-5"></i>
+            </button>
+            <input id="tutor-input" type="text" placeholder="Ask Omi anything (or tap Mic to speak)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button id="tutor-send-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition flex items-center gap-1.5 shrink-0">
               <span>Send</span>
               <i data-lucide="send" class="w-4 h-4"></i>
             </button>
@@ -494,6 +535,10 @@
             </button>
           </div>
 
+          <div id="writing-hints" class="p-3.5 rounded-2xl bg-violet-50/70 border border-violet-100 text-xs space-y-1.5">
+            <div><strong class="text-violet-800">Keywords to use:</strong> <span id="writing-keywords" class="text-slate-700 font-medium"></span></div>
+            <div><strong class="text-violet-800">Sentence starter:</strong> <span id="writing-starter" class="text-slate-600 italic"></span></div>
+          </div>
           <textarea id="writing-textarea" rows="10" placeholder="Start writing 5–10 sentences in English on this topic..." class="w-full p-4 rounded-2xl border border-slate-200 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
 
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -976,29 +1021,170 @@
       showToast('Logged out successfully');
     });
 
-    // ---------- AI TUTOR ----------
+    // ---------- AI TUTOR (OMI) + SUBJECT THEMES + VOICE ----------
+    const subjectThemes = {
+      'English Grammar': { btnBg: 'bg-teal-50', btnText: 'text-teal-700', border: 'border-teal-200', headerBg: 'bg-teal-50/50', headerBorder: 'border-teal-100', badge: 'bg-teal-600', send: 'bg-teal-600 hover:bg-teal-700', subText: 'text-teal-700', bubble: 'bg-teal-600' },
+      'UPSC & History': { btnBg: 'bg-amber-50', btnText: 'text-amber-800', border: 'border-amber-200', headerBg: 'bg-amber-50/60', headerBorder: 'border-amber-100', badge: 'bg-amber-600', send: 'bg-amber-600 hover:bg-amber-700', subText: 'text-amber-700', bubble: 'bg-amber-600' },
+      'Science & Tech': { btnBg: 'bg-blue-50', btnText: 'text-blue-700', border: 'border-blue-200', headerBg: 'bg-blue-50/60', headerBorder: 'border-blue-100', badge: 'bg-blue-600', send: 'bg-blue-600 hover:bg-blue-700', subText: 'text-blue-700', bubble: 'bg-blue-600' },
+      'Maths & Logic': { btnBg: 'bg-violet-50', btnText: 'text-violet-700', border: 'border-violet-200', headerBg: 'bg-violet-50/60', headerBorder: 'border-violet-100', badge: 'bg-violet-600', send: 'bg-violet-600 hover:bg-violet-700', subText: 'text-violet-700', bubble: 'bg-violet-600' },
+      'Coding & Career': { btnBg: 'bg-rose-50', btnText: 'text-rose-700', border: 'border-rose-200', headerBg: 'bg-rose-50/60', headerBorder: 'border-rose-100', badge: 'bg-rose-600', send: 'bg-rose-600 hover:bg-rose-700', subText: 'text-rose-700', bubble: 'bg-rose-600' }
+    };
+
+    let omiVoiceEnabled = true;
+    let inCallMode = false;
+
+    async function speakAsOmi(htmlText) {
+      if (!omiVoiceEnabled && !inCallMode) return;
+      const plain = htmlText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (inCallMode) {
+        document.getElementById('call-transcript-box').textContent = plain.slice(0, 220) + (plain.length > 220 ? '...' : '');
+        document.getElementById('call-status-text').textContent = 'Omi is speaking...';
+      }
+      // Try custom cloned voice backend (/api/tts) first if configured on Vercel
+      try {
+        const ttsRes = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: plain.slice(0, 500) })
+        });
+        if (ttsRes.ok) {
+          const blob = await ttsRes.blob();
+          const audio = new Audio(URL.createObjectURL(blob));
+          audio.onended = () => {
+            if (inCallMode) document.getElementById('call-status-text').textContent = 'Your turn — tap Speak Now';
+          };
+          audio.play();
+          return;
+        }
+      } catch (e) {}
+
+      // Natural browser speech fallback
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(plain);
+        utter.lang = 'en-IN';
+        utter.rate = 0.98;
+        utter.pitch = 1.04;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /Natural|Google UK English Female|Google हिन्दी|Microsoft Neerja|Samantha/i.test(v.name))
+          || voices.find(v => /en-IN|en-GB|en-US/i.test(v.lang))
+          || voices[0];
+        if (preferred) utter.voice = preferred;
+        utter.onend = () => {
+          if (inCallMode) document.getElementById('call-status-text').textContent = 'Your turn — tap Speak Now';
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    document.getElementById('omi-voice-toggle').addEventListener('click', () => {
+      omiVoiceEnabled = !omiVoiceEnabled;
+      document.getElementById('omi-voice-label').textContent = omiVoiceEnabled ? 'Voice: ON' : 'Voice: OFF';
+      if (!omiVoiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      showToast(omiVoiceEnabled ? 'Omi voice enabled' : 'Omi voice muted');
+    });
+
+    // Voice-to-Text (Mic) for AI Tutor + Call Omi
+    const micBtn = document.getElementById('tutor-mic-btn');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    function startListening() {
+      if (!SpeechRec) {
+        showToast('Voice input requires Chrome or Edge on your live site.', 'error');
+        return;
+      }
+      try {
+        if (recognition) { try { recognition.abort(); } catch(e) {} }
+        recognition = new SpeechRec();
+        recognition.lang = 'en-IN';
+        recognition.interimResults = false;
+        recognition.onstart = () => {
+          micBtn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
+          if (inCallMode) document.getElementById('call-status-text').textContent = 'Listening to you...';
+          else showToast('Listening... speak now');
+        };
+        recognition.onend = () => {
+          micBtn.classList.remove('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
+        };
+        recognition.onresult = (ev) => {
+          const transcript = ev.results[0][0].transcript;
+          const inp = document.getElementById('tutor-input');
+          inp.value = transcript;
+          if (inCallMode) document.getElementById('call-transcript-box').textContent = 'You: "' + transcript + '"';
+          document.getElementById('tutor-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        };
+        recognition.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            showToast('Mic permission blocked here. Allow microphone on your live https://omiistudies.vercel.app site.', 'error');
+            if (inCallMode) document.getElementById('call-status-text').textContent = 'Mic blocked in preview — works on live site!';
+          } else if (ev.error === 'no-speech') {
+            showToast('No speech detected. Try speaking closer to the mic.', 'error');
+          } else {
+            showToast('Voice error: ' + ev.error + '. Try on Chrome/live site.', 'error');
+          }
+        };
+        recognition.start();
+      } catch (e) {
+        showToast('Could not start microphone. Please try on your live site.', 'error');
+      }
+    }
+
+    micBtn.addEventListener('click', startListening);
+    document.getElementById('call-omi-btn').addEventListener('click', () => {
+      inCallMode = true;
+      document.getElementById('call-omi-modal').classList.remove('hidden');
+      speakAsOmi('Hi! I am Omi. Tap Speak Now and ask me anything!');
+    });
+    document.getElementById('call-speak-btn').addEventListener('click', startListening);
+    document.getElementById('end-call-btn').addEventListener('click', () => {
+      inCallMode = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (recognition) { try { recognition.abort(); } catch(e) {} }
+      document.getElementById('call-omi-modal').classList.add('hidden');
+    });
+
+    function applySubjectTheme(subject) {
+      const t = subjectThemes[subject] || subjectThemes['English Grammar'];
+      const card = document.getElementById('tutor-chat-card');
+      const header = document.getElementById('tutor-chat-header');
+      const badge = document.getElementById('omi-avatar-badge');
+      const sendBtn = document.getElementById('tutor-send-btn');
+      const subLabel = document.getElementById('tutor-active-subject');
+
+      card.className = `lg:col-span-3 bg-white rounded-2xl border-2 ${t.border} flex flex-col h-[560px] transition-colors duration-300`;
+      header.className = `px-5 py-3.5 border-b ${t.headerBorder} ${t.headerBg} rounded-t-2xl flex flex-wrap items-center justify-between gap-2 transition-colors duration-300`;
+      badge.className = `w-9 h-9 rounded-full ${t.badge} text-white flex items-center justify-center transition-colors duration-300`;
+      sendBtn.className = `px-5 py-2.5 rounded-xl ${t.send} text-white font-semibold text-sm transition flex items-center gap-1.5 shrink-0`;
+      subLabel.className = `text-xs ${t.subText} font-semibold`;
+    }
+
     document.querySelectorAll('.subject-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeSubject = btn.dataset.subject;
+        const t = subjectThemes[state.activeSubject] || subjectThemes['English Grammar'];
         document.getElementById('tutor-active-subject').textContent = 'Mode: ' + state.activeSubject;
         document.querySelectorAll('.subject-btn').forEach(b => {
-          b.classList.remove('bg-teal-50', 'text-teal-700');
-          b.classList.add('text-slate-600');
+          b.className = 'subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-600 hover:bg-slate-100 transition';
         });
-        btn.classList.add('bg-teal-50', 'text-teal-700');
-        btn.classList.remove('text-slate-600');
+        btn.className = `subject-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-left ${t.btnBg} ${t.btnText} transition`;
+        applySubjectTheme(state.activeSubject);
       });
     });
 
     function appendTutorMsg(role, html) {
       const box = document.getElementById('tutor-messages');
       const wrap = document.createElement('div');
+      const t = subjectThemes[state.activeSubject] || subjectThemes['English Grammar'];
       wrap.className = role === 'user' ? 'flex justify-end' : 'flex gap-3';
       if (role === 'user') {
-        wrap.innerHTML = `<div class="bg-teal-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-xl">${html}</div>`;
+        wrap.innerHTML = `<div class="${t.bubble} text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm max-w-xl">${html}</div>`;
       } else {
-        wrap.innerHTML = `<div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+        wrap.innerHTML = `<div class="w-8 h-8 rounded-full ${t.btnBg} ${t.btnText} flex items-center justify-center shrink-0 font-bold text-xs">Omi</div>
           <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-800 max-w-xl space-y-1">${html}</div>`;
+        speakAsOmi(html);
       }
       box.appendChild(wrap);
       box.scrollTop = box.scrollHeight;
@@ -1006,16 +1192,31 @@
 
     function smartLocalTutorReply(q, subject) {
       const low = q.toLowerCase();
+      if (/^(hi|hello|hey|namaste|hii+|good morning|good evening)\b/.test(low)) {
+        return `Hey! I am <strong>Omi</strong>, your study partner. How can I help you today in <strong>${subject}</strong>? You can ask me to explain a concept, check a sentence, or give you practice questions!`;
+      }
+      if (low.includes('how are you')) {
+        return `I am doing great and ready to help you learn! What topic in <strong>${subject}</strong> should we tackle today?`;
+      }
       if (low.includes('since') || low.includes('for')) {
-        return `<strong>Since vs For (${subject}):</strong><br>• <strong>Since</strong> = exact starting point (e.g., <em>since 2020, since Monday</em>).<br>• <strong>For</strong> = total duration/time period (e.g., <em>for 3 years, for 2 hours</em>).`;
+        return `<strong>Since vs For (${subject}):</strong><br>• <strong>Since</strong> = exact starting point (e.g., <em>since 2020, since Monday, since 5 PM</em>).<br>• <strong>For</strong> = total duration of time (e.g., <em>for 3 years, for 2 hours</em>).`;
       }
-      if (low.includes('tense') || low.includes('present perfect')) {
-        return `<strong>Present Perfect Tense:</strong> Formula: <code>Subject + has/have + V3</code>.<br>Example: <em>"I have finished my homework."</em> Use it when an action happened in the past but connects to right now.`;
+      if (low.includes('tense') || low.includes('present perfect') || low.includes('grammar')) {
+        return `<strong>Quick Grammar Guide:</strong><br>• <strong>Present Simple:</strong> Daily habits (<em>"She reads every morning."</em>)<br>• <strong>Present Continuous:</strong> Happening right now (<em>"She is reading."</em>)<br>• <strong>Present Perfect:</strong> Past action linked to now (<em>"She has finished the book."</em>)<br>Ask me any sentence to check or any specific tense!`;
       }
-      if (low.includes('upsc') || low.includes('history')) {
-        return `<strong>${subject} Tip:</strong> Break every topic into 3 parts—<strong>Cause</strong>, <strong>Key Events</strong>, and <strong>Impact</strong>. Which specific topic would you like notes on?`;
+      if (low.includes('upsc') || low.includes('history') || subject.includes('History')) {
+        return `<strong>${subject} Framework:</strong> To master any historical event or UPSC topic, structure your notes into:<br>1. <strong>Background &amp; Causes</strong><br>2. <strong>Key Turning Points &amp; Leaders</strong><br>3. <strong>Long-Term Impact</strong><br>Tell me the exact chapter or year you want to study!`;
       }
-      return `<strong>${subject} Tutor:</strong> Great question! To understand <em>"${q}"</em>, start by focusing on its core principle and a real-world example. *(Connect your Gemini API key on Vercel to unlock full live AI answers).*`;
+      if (subject.includes('Science')) {
+        return `<strong>Science Insight:</strong> Every scientific concept becomes easy when you link the <strong>Law/Principle</strong> to a <strong>Daily-Life Example</strong>. Tell me which topic (Physics, Chemistry, or Biology) you want me to break down!`;
+      }
+      if (subject.includes('Maths')) {
+        return `<strong>Maths Strategy:</strong> Write down the <strong>Given values</strong>, identify the <strong>Formula</strong>, and solve step-by-step. Paste your math problem here and I will walk you through it!`;
+      }
+      if (subject.includes('Coding')) {
+        return `<strong>Coding Mentor:</strong> Whether it is HTML, JavaScript, Python, or interview prep, paste your code or question here and I will explain it line-by-line!`;
+      }
+      return `<strong>Omi (${subject}):</strong> I can explain <em>"${q}"</em> in full detail! Make sure your Vercel backend has <code>GEMINI_API_KEY</code> set so I can search and answer every custom question live.`;
     }
 
     document.getElementById('tutor-form').addEventListener('submit', async (e) => {
@@ -1025,29 +1226,6 @@
       if (!text) return;
       input.value = '';
       appendTutorMsg('user', text.replace(/</g, '&lt;'));
-
-      const apiKey = document.getElementById('gemini-key-input').value.trim();
-      if (apiKey) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `You are OmiiStudies AI, a friendly multi-subject tutor for Indian students. Current subject: ${state.activeSubject}. Answer clearly in simple, friendly English: ${text}` }] }]
-            })
-          });
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) {
-            appendTutorMsg('ai', reply.replace(/\n/g, '<br>'));
-            state.xp += 10;
-            updateHeaderAndStats();
-            return;
-          }
-        } catch (err) {
-          showToast('Live API error, using built-in tutor', 'error');
-        }
-      }
 
       try {
         const apiRes = await fetch('/api/chat', {
@@ -1217,14 +1395,34 @@
     });
 
     // ---------- GRAMMAR BATTLE ----------
-    const battleQuestions = [
+    const allBattleQuestions = [
       { topic: 'Subject-Verb Agreement', q: 'Neither Rahul nor his friends ___ coming today.', options: ['is', 'are', 'was', 'has'], ans: 1, exp: 'With "Neither...nor", the verb agrees with the closer subject ("friends" — plural), so "are" is correct.' },
       { topic: 'Prepositions', q: 'She has been waiting here ___ two hours.', options: ['since', 'from', 'for', 'by'], ans: 2, exp: 'Use "for" for a duration of time (two hours), and "since" for a specific starting point.' },
       { topic: 'Past Tense', q: 'Did you ___ the email yesterday?', options: ['sent', 'send', 'sending', 'sends'], ans: 1, exp: 'Always use the base form of the verb ("send") after "Did".' },
       { topic: 'Articles', q: 'He wants to become ___ honest officer.', options: ['a', 'an', 'the', 'no article'], ans: 1, exp: '"Honest" begins with a vowel sound ("o"), so "an" is correct.' },
-      { topic: 'Comparatives', q: 'This book is ___ than the previous one.', options: ['more better', 'best', 'better', 'gooder'], ans: 2, exp: '"Better" is already comparative; "more better" is a double comparative.' }
+      { topic: 'Comparatives', q: 'This book is ___ than the previous one.', options: ['more better', 'best', 'better', 'gooder'], ans: 2, exp: '"Better" is already comparative; "more better" is a double comparative.' },
+      { topic: 'Conditionals', q: 'If I ___ you, I would accept the offer.', options: ['am', 'was', 'were', 'be'], ans: 2, exp: 'In hypothetical second conditionals ("If I..."), always use "were" instead of "was".' },
+      { topic: 'Prepositions', q: 'He is very good ___ mathematics.', options: ['in', 'at', 'on', 'with'], ans: 1, exp: 'Always use "good at" when talking about a skill or subject.' },
+      { topic: 'Pronouns', q: 'Between you and ___, this plan looks risky.', options: ['I', 'me', 'myself', 'mine'], ans: 1, exp: 'After a preposition ("between"), use the object pronoun "me", not "I".' },
+      { topic: 'Subject-Verb Agreement', q: 'Each of the students ___ given a certificate.', options: ['were', 'are', 'was', 'have'], ans: 2, exp: '"Each" is always singular, so it takes the singular verb "was".' },
+      { topic: 'Modals', q: 'You ___ finish your homework before playing.', options: ['must', 'must to', 'ought', 'need to be'], ans: 0, exp: 'Modal verbs like "must" are followed directly by the base verb without "to".' },
+      { topic: 'Vocabulary', q: 'Please ___ the lights before leaving the room.', options: ['close', 'turn off', 'shut', 'stop'], ans: 1, exp: 'For electrical appliances and lights, use "turn off" or "switch off", not "close".' },
+      { topic: 'Tenses', q: 'By the time we arrived, the train ___ already left.', options: ['has', 'had', 'was', 'is'], ans: 1, exp: 'For an action completed before another past action, use Past Perfect ("had left").' },
+      { topic: 'Conjunctions', q: 'Although he was tired, ___ he kept studying.', options: ['but', 'yet', 'so', 'and'], ans: 1, exp: '"Although" pairs with "yet" (or a comma alone)—never use "but" with "although".' },
+      { topic: 'Countable Nouns', q: 'She gave me some very useful ___.', options: ['advices', 'advice', 'an advice', 'advise'], ans: 1, exp: '"Advice" is an uncountable noun in English, so it never takes an "s" or "an".' },
+      { topic: 'Passive Voice', q: 'The letter ___ by the manager yesterday.', options: ['was signed', 'signed', 'is signed', 'were signed'], ans: 0, exp: 'Past passive voice uses "was/were + V3" ("was signed").' }
     ];
 
+    function pickRandomBattleQuestions() {
+      const copy = [...allBattleQuestions];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 5);
+    }
+
+    let battleQuestions = pickRandomBattleQuestions();
     let bIdx = 0, bScore = 0, bMistakes = [], bAnswered = false;
 
     function loadBattleQ() {
@@ -1294,6 +1492,7 @@
     });
 
     document.getElementById('battle-restart-btn').addEventListener('click', () => {
+      battleQuestions = pickRandomBattleQuestions();
       bIdx = 0; bScore = 0; bMistakes = [];
       document.getElementById('battle-play-area').classList.remove('hidden');
       document.getElementById('battle-result-area').classList.add('hidden');
@@ -1302,18 +1501,28 @@
 
     // ---------- WRITING STUDIO ----------
     const writingTopics = [
-      'Should AI tools be allowed in schools and colleges?',
-      'How social media can be turned into a positive study habit.',
-      'My biggest goal for the next 12 months and how I will achieve it.',
-      'Why learning English communication opens global opportunities.',
-      'Village life vs City life: Which is better for students?'
+      { topic: 'Should AI tools be allowed in schools and colleges?', keywords: 'artificial intelligence, creativity, critical thinking, responsibility, guidance', starter: 'In modern education, AI tools can become powerful learning assistants if...' },
+      { topic: 'How social media can be turned into a positive study habit.', keywords: 'community, distraction, discipline, peer learning, productivity', starter: 'While social media is often seen as a distraction, students can use it to...' },
+      { topic: 'My biggest goal for the next 12 months and how I will achieve it.', keywords: 'consistency, milestone, routine, determination, progress', starter: 'Over the next twelve months, my primary focus is to...' },
+      { topic: 'Why learning English communication opens global opportunities.', keywords: 'confidence, fluency, career growth, global network, clarity', starter: 'Effective communication in English plays a vital role because...' },
+      { topic: 'Village life vs City life: Which is better for students?', keywords: 'environment, resources, focus, lifestyle, opportunities', starter: 'Both rural and urban environments offer unique advantages for students, such as...' },
+      { topic: 'Is online learning more effective than traditional classrooms?', keywords: 'flexibility, interaction, self-paced, mentorship, engagement', starter: 'The rise of digital classrooms has transformed how we study by...' },
+      { topic: 'The importance of reading books in the age of short videos.', keywords: 'attention span, imagination, vocabulary, deep focus, knowledge', starter: 'Even though short videos dominate our screens today, reading books remains essential for...' },
+      { topic: 'How failure teaches better lessons than instant success.', keywords: 'resilience, mindset, reflection, improvement, perseverance', starter: 'True growth rarely happens without setbacks; every mistake teaches us...' },
+      { topic: 'Describe a person who inspired you to work harder.', keywords: 'dedication, role model, humility, encouragement, values', starter: 'One person who has deeply influenced my journey is...' },
+      { topic: 'How young people can help protect the environment daily.', keywords: 'sustainability, awareness, conservation, habits, future', starter: 'Small everyday choices made by students can create a massive environmental impact when...' }
     ];
-    let currentTopicIdx = 0;
+    let currentTopicIdx = Math.floor(Math.random() * writingTopics.length);
     function setTopic() {
-      document.getElementById('writing-topic').textContent = writingTopics[currentTopicIdx];
+      const item = writingTopics[currentTopicIdx];
+      document.getElementById('writing-topic').textContent = item.topic;
+      document.getElementById('writing-keywords').textContent = item.keywords;
+      document.getElementById('writing-starter').textContent = '"' + item.starter + '"';
     }
     document.getElementById('new-topic-btn').addEventListener('click', () => {
-      currentTopicIdx = (currentTopicIdx + 1) % writingTopics.length;
+      let nextIdx = Math.floor(Math.random() * writingTopics.length);
+      if (nextIdx === currentTopicIdx) nextIdx = (currentTopicIdx + 1) % writingTopics.length;
+      currentTopicIdx = nextIdx;
       setTopic();
     });
     document.getElementById('writing-textarea').addEventListener('input', (e) => {
