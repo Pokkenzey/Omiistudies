@@ -32,7 +32,10 @@
   <div id="call-omi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center text-white space-y-6 fade-in">
       <div class="space-y-1">
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Voice Call</span>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Voice Call</span>
+          <span id="call-lang-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 font-semibold">English</span>
+        </div>
         <h3 class="text-2xl font-extrabold">Omi AI Tutor</h3>
         <p id="call-status-text" class="text-xs text-slate-400">Tap the mic below and speak naturally</p>
       </div>
@@ -392,7 +395,11 @@
                 <p id="tutor-active-subject" class="text-xs text-teal-700 font-semibold">Mode: English Grammar</p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="omi-lang-select" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" title="Omi Voice Language">
+                <option value="english">Voice: English</option>
+                <option value="hinglish">Voice: Hinglish</option>
+              </select>
               <button id="call-omi-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
                 <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
                 <span>Call Omi</span>
@@ -1032,6 +1039,14 @@
 
     let omiVoiceEnabled = true;
     let inCallMode = false;
+    let omiVoiceMode = 'english';
+    const callHistory = [];
+
+    document.getElementById('omi-lang-select').addEventListener('change', (e) => {
+      omiVoiceMode = e.target.value;
+      document.getElementById('call-lang-badge').textContent = omiVoiceMode === 'hinglish' ? 'Hinglish' : 'English';
+      showToast('Omi voice set to ' + (omiVoiceMode === 'hinglish' ? 'Hinglish' : 'English'));
+    });
 
     async function speakAsOmi(htmlText) {
       if (!omiVoiceEnabled && !inCallMode) return;
@@ -1040,12 +1055,12 @@
         document.getElementById('call-transcript-box').textContent = plain.slice(0, 220) + (plain.length > 220 ? '...' : '');
         document.getElementById('call-status-text').textContent = 'Omi is speaking...';
       }
-      // Try custom cloned voice backend (/api/tts) first if configured on Vercel
+      // Try custom ElevenLabs cloned voice (/api/tts) with 2 voice modes (english / hinglish)
       try {
         const ttsRes = await fetch('/api/tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: plain.slice(0, 500) })
+          body: JSON.stringify({ text: plain.slice(0, 500), voiceMode: omiVoiceMode })
         });
         if (ttsRes.ok) {
           const blob = await ttsRes.blob();
@@ -1063,13 +1078,13 @@
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(plain);
-        utter.lang = 'en-IN';
+        utter.lang = omiVoiceMode === 'hinglish' ? 'hi-IN' : 'en-IN';
         utter.rate = 0.98;
         utter.pitch = 1.04;
         const voices = window.speechSynthesis.getVoices();
-        const preferred = voices.find(v => /Natural|Google UK English Female|Google हिन्दी|Microsoft Neerja|Samantha/i.test(v.name))
-          || voices.find(v => /en-IN|en-GB|en-US/i.test(v.lang))
-          || voices[0];
+        const preferred = omiVoiceMode === 'hinglish'
+          ? (voices.find(v => /hi-IN|Google हिन्दी|Lekha|Neerja/i.test(v.name + v.lang)) || voices[0])
+          : (voices.find(v => /Natural|Google UK English Female|Microsoft Neerja|Samantha/i.test(v.name)) || voices.find(v => /en-IN|en-GB|en-US/i.test(v.lang)) || voices[0]);
         if (preferred) utter.voice = preferred;
         utter.onend = () => {
           if (inCallMode) document.getElementById('call-status-text').textContent = 'Your turn — tap Speak Now';
@@ -1087,24 +1102,25 @@
       showToast(omiVoiceEnabled ? 'Omi voice enabled' : 'Omi voice muted');
     });
 
-    // Voice-to-Text (Mic) for AI Tutor + Call Omi
+    // Voice-to-Text (Mic): In chat, puts spoken words into input box (does NOT auto-send).
+    // In Call Omi mode, auto-sends for a natural phone call flow.
     const micBtn = document.getElementById('tutor-mic-btn');
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     function startListening() {
       if (!SpeechRec) {
-        showToast('Voice input requires Chrome or Edge on your live site.', 'error');
+        showToast('Voice-to-text requires Chrome or Edge on your live site.', 'error');
         return;
       }
       try {
         if (recognition) { try { recognition.abort(); } catch(e) {} }
         recognition = new SpeechRec();
-        recognition.lang = 'en-IN';
+        recognition.lang = omiVoiceMode === 'hinglish' ? 'hi-IN' : 'en-IN';
         recognition.interimResults = false;
         recognition.onstart = () => {
           micBtn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
           if (inCallMode) document.getElementById('call-status-text').textContent = 'Listening to you...';
-          else showToast('Listening... speak now');
+          else showToast('Listening... speak now, text will appear in the box');
         };
         recognition.onend = () => {
           micBtn.classList.remove('bg-rose-50', 'border-rose-400', 'text-rose-600', 'animate-pulse');
@@ -1112,13 +1128,19 @@
         recognition.onresult = (ev) => {
           const transcript = ev.results[0][0].transcript;
           const inp = document.getElementById('tutor-input');
-          inp.value = transcript;
-          if (inCallMode) document.getElementById('call-transcript-box').textContent = 'You: "' + transcript + '"';
-          document.getElementById('tutor-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          if (inCallMode) {
+            inp.value = transcript;
+            document.getElementById('call-transcript-box').textContent = 'You: "' + transcript + '"';
+            document.getElementById('tutor-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          } else {
+            inp.value = (inp.value ? inp.value.trim() + ' ' : '') + transcript;
+            inp.focus();
+            showToast('Text added! Review and press Send.', 'success');
+          }
         };
         recognition.onerror = (ev) => {
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-            showToast('Mic permission blocked here. Allow microphone on your live https://omiistudies.vercel.app site.', 'error');
+            showToast('Mic permission blocked here. Works on your live https://omiistudies.vercel.app site.', 'error');
             if (inCallMode) document.getElementById('call-status-text').textContent = 'Mic blocked in preview — works on live site!';
           } else if (ev.error === 'no-speech') {
             showToast('No speech detected. Try speaking closer to the mic.', 'error');
@@ -1135,8 +1157,12 @@
     micBtn.addEventListener('click', startListening);
     document.getElementById('call-omi-btn').addEventListener('click', () => {
       inCallMode = true;
+      document.getElementById('call-lang-badge').textContent = omiVoiceMode === 'hinglish' ? 'Hinglish' : 'English';
       document.getElementById('call-omi-modal').classList.remove('hidden');
-      speakAsOmi('Hi! I am Omi. Tap Speak Now and ask me anything!');
+      const greet = omiVoiceMode === 'hinglish'
+        ? 'Hey! Main Omi bol rahi hoon. Kaise ho yaar? Bolo kya baat karni hai aaj?'
+        : 'Hey! This is Omi. How are you doing today? Tell me what is on your mind!';
+      speakAsOmi(greet);
     });
     document.getElementById('call-speak-btn').addEventListener('click', startListening);
     document.getElementById('end-call-btn').addEventListener('click', () => {
@@ -1192,11 +1218,16 @@
 
     function smartLocalTutorReply(q, subject) {
       const low = q.toLowerCase();
+      const isHin = omiVoiceMode === 'hinglish' || /\b(kaise|kya|haal|bhai|yaar|theek|acha|batao)\b/.test(low);
       if (/^(hi|hello|hey|namaste|hii+|good morning|good evening)\b/.test(low)) {
-        return `Hey! I am <strong>Omi</strong>, your study partner. How can I help you today in <strong>${subject}</strong>? You can ask me to explain a concept, check a sentence, or give you practice questions!`;
+        return isHin
+          ? `Hey! Main Omi hoon. Kaise ho? Batao aaj kis topic par baat karein ya English practice karein?`
+          : `Hey! Great to hear from you. How are you doing today? What would you like to talk about or learn?`;
       }
-      if (low.includes('how are you')) {
-        return `I am doing great and ready to help you learn! What topic in <strong>${subject}</strong> should we tackle today?`;
+      if (low.includes('how are you') || low.includes('kaise ho') || low.includes('kya haal')) {
+        return isHin
+          ? `Main bilkul mast hoon yaar! Tum sunao kaise ho, aur aaj padhai kaisi chal rahi hai?`
+          : `I am doing awesome, thanks for asking! How is your day going, and what are you studying today?`;
       }
       if (low.includes('since') || low.includes('for')) {
         return `<strong>Since vs For (${subject}):</strong><br>• <strong>Since</strong> = exact starting point (e.g., <em>since 2020, since Monday, since 5 PM</em>).<br>• <strong>For</strong> = total duration of time (e.g., <em>for 3 years, for 2 hours</em>).`;
@@ -1228,10 +1259,17 @@
       appendTutorMsg('user', text.replace(/</g, '&lt;'));
 
       try {
+        callHistory.push({ role: 'user', text });
         const apiRes = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: text, subject: state.activeSubject })
+          body: JSON.stringify({
+            prompt: text,
+            subject: state.activeSubject,
+            voiceMode: omiVoiceMode,
+            isCall: inCallMode,
+            history: callHistory.slice(-6)
+          })
         });
         if (apiRes.ok) {
           const apiData = await apiRes.json();

@@ -3,11 +3,15 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   const apiKey = process.env.ELEVENLABS_API_KEY;
-  const voiceId = process.env.ELEVENLABS_VOICE_ID;
+  const { text, voiceMode } = req.body || {};
+
+  const voiceId = voiceMode === 'hinglish'
+    ? (process.env.ELEVENLABS_VOICE_ID_HINGLISH || process.env.ELEVENLABS_VOICE_ID)
+    : (process.env.ELEVENLABS_VOICE_ID_EN || process.env.ELEVENLABS_VOICE_ID);
+
   if (!apiKey || !voiceId) {
-    return res.status(404).json({ error: 'Custom voice not configured' });
+    return res.status(404).json({ error: 'Custom ElevenLabs voice not configured' });
   }
-  const { text } = req.body || {};
   if (!text) {
     return res.status(400).json({ error: 'Text is required' });
   }
@@ -21,7 +25,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         text,
         model_id: 'eleven_multilingual_v2',
-        voice_settings: { stability: 0.5, similarity_boost: 0.85 }
+        voice_settings: { stability: 0.45, similarity_boost: 0.85, style: 0.35 }
       })
     });
     if (!response.ok) {
